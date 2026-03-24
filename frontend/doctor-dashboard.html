@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAssist - Doctor Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4FC5A7',
+                        'primary-hover': '#319b84',
+                        surface: '#F5F7FA'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        body { box-sizing: border-box; }
+    </style>
+</head>
+
+<body class="h-full bg-surface text-gray-900">
+
+<div class="w-full h-full overflow-auto flex">
+
+<!-- ================= SIDEBAR ================= -->
+
+<!-- ================= SIDEBAR ================= -->
+
+<div id="sidebar"
+    class="w-64 bg-white shadow-xl border-r border-gray-100 flex flex-col transition-all duration-300">
+
+    <div class="p-6 border-b border-gray-100">
+        <a href="doctor-dashboard.html"
+            class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+            <div class="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+            </div>
+            <span class="text-lg font-bold text-gray-900">MedAssist</span>
+        </a>
+    </div>
+
+    <nav class="flex-1 p-6 space-y-3">
+
+        <!-- ACTIVE -->
+        <a href="doctor-dashboard.html"
+            class="flex items-center px-4 py-3 rounded-2xl bg-primary text-white transition-colors">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9m-9 4l4 2m-2-2l-4-2" />
+            </svg>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="new-analysis.html"
+            class="flex items-center px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 4v16m8-8H4" />
+            </svg>
+            <span>New Analysis</span>
+        </a>
+
+        <a href="history.html"
+            class="flex items-center px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>History</span>
+        </a>
+
+        <a href="profile.html"
+            class="flex items-center px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+    <div class="p-6 border-t border-gray-100 space-y-4">
+        <div class="flex items-center space-x-3">
+            <div id="doctor-initials"
+                class="w-10 h-10 bg-gradient-to-br from-primary to-teal-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <span class="text-white font-bold text-sm">DR</span>
+            </div>
+            <div class="min-w-0">
+                <p id="doctor-name" class="text-sm font-semibold text-gray-900 truncate">Doctor</p>
+                <p id="doctor-specialization" class="text-xs text-gray-600 truncate">Department</p>
+            </div>
+        </div>
+
+        <button id="logout-btn"
+            class="w-full px-4 py-2 border border-gray-200 text-gray-700 rounded-2xl text-sm font-medium hover:bg-gray-50 transition-colors">
+            Logout
+        </button>
+    </div>
+
+</div>
+<!-- ================= MAIN ================= -->
+
+<main class="flex-1 overflow-auto">
+<div class="p-8 lg:p-12">
+
+<div class="mb-12">
+    <h1 id="welcome-title" class="text-4xl font-bold text-gray-900 mb-2">
+        Welcome back
+    </h1>
+    <p class="text-lg text-gray-600">Here's your overview</p>
+</div>
+
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+    <!-- Card 1 -->
+    <div class="bg-white rounded-3xl shadow-lg p-6">
+        <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4" />
+                </svg>
+            </div>
+            <span class="text-sm text-gray-600">This month</span>
+        </div>
+        <p id="stat-month" class="text-2xl font-bold mb-1">0</p>
+        <p class="text-gray-600 text-sm">Total Analyses</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-white rounded-3xl shadow-lg p-6">
+        <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4m0 4v.01" />
+                </svg>
+            </div>
+            <span class="text-sm text-gray-600">Today</span>
+        </div>
+        <p id="stat-risk" class="text-2xl font-bold mb-1">0</p>
+        <p class="text-gray-600 text-sm">High Risk Alerts</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-white rounded-3xl shadow-lg p-6">
+        <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4" />
+                </svg>
+            </div>
+            <span class="text-sm text-gray-600">Today</span>
+        </div>
+        <p id="stat-complete" class="text-2xl font-bold mb-1">0</p>
+        <p class="text-gray-600 text-sm">Completed Today</p>
+    </div>
+
+
+
+</div>
+
+<!-- Recent -->
+<div class="bg-white rounded-3xl shadow-lg p-8 mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Recent Analyses</h2>
+    <div id="recent-container" class="space-y-4"></div>
+</div>
+
+<!-- Quick Action -->
+<div class="bg-gradient-to-br from-primary to-teal-600 rounded-3xl shadow-lg p-8 text-white">
+    <h3 class="text-2xl font-bold mb-2">Ready to Start?</h3>
+    <p class="text-white/90 mb-6">Begin a new pharmacogenomics analysis for your patient</p>
+    <button onclick="window.location.href='new-analysis.html'"
+        class="px-8 py-3 bg-white text-primary font-semibold rounded-2xl hover:bg-gray-100 shadow-lg">
+        Start New Analysis
+    </button>
+</div>
+
+</div>
+</main>
+</div>
+
+<script>
+const API_BASE = "http://127.0.0.1:8000";
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const token = localStorage.getItem("doctor_token");
+    if (!token) {
+        window.location.href = "doctor-login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_BASE}/doctor/dashboard`, {
+            headers: { "Authorization": `Bearer ${token}` }
+        });
+
+        if (response.status === 401) {
+            localStorage.removeItem("doctor_token");
+            window.location.href = "doctor-login.html";
+            return;
+        }
+
+        const data = await response.json();
+
+        // Welcome title
+        document.getElementById("welcome-title").textContent =
+            `Welcome back, ${data.doctor.name}`;
+
+        // Sidebar
+        document.getElementById("doctor-name").textContent = data.doctor.name;
+        document.getElementById("doctor-specialization").textContent = data.doctor.department;
+
+        const initials = data.doctor.name
+            .split(" ")
+            .map(n => n[0])
+            .join("")
+            .toUpperCase();
+
+        document.getElementById("doctor-initials").textContent = initials;
+
+        // Stats
+        document.getElementById("stat-month").textContent = data.stats.total_this_month;
+        document.getElementById("stat-risk").textContent = data.stats.high_risk_today;
+        document.getElementById("stat-complete").textContent = data.stats.completed_today;
+
+        // Recent
+        const container = document.getElementById("recent-container");
+        container.innerHTML = "";
+
+        data.recent_analyses.forEach((item, index) => {
+
+            let badge = "bg-green-100 text-green-700";
+            if (item.risk_flag === "Risky") badge = "bg-red-100 text-red-700";
+            if (item.risk_flag === "Not_Working") badge = "bg-yellow-100 text-yellow-700";
+
+            container.innerHTML += `
+<div class="flex items-center justify-between py-4 ${index !== data.recent_analyses.length - 1 ? 'border-b border-gray-100' : ''} hover:bg-gray-50 px-2 rounded-lg transition-all duration-200">
+<div class="flex-1">
+<p class="font-semibold text-gray-900">${item.patient_name}</p>
+<p class="text-sm text-gray-600">${item.drug}</p>
+</div>
+<span class="px-3 py-1 rounded-full text-xs font-semibold ${badge}">
+${item.risk_flag}
+</span>
+</div>`;
+        });
+
+    } catch (err) {
+        console.error(err);
+    }
+});
+
+document.getElementById("logout-btn").addEventListener("click", () => {
+    localStorage.removeItem("doctor_token");
+    window.location.href = "doctor-login.html";
+});
+</script>
+
+</body>
+</html>

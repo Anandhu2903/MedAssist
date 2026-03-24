@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedAssist - Doctor Account Activation</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4FC5A7',
+            'primary-hover': '#319b84',
+            surface: '#F5F7FA'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    .gradient-teal {
+      background: linear-gradient(135deg, #4FC5A7 0%, #2d9f81 100%);
+    }
+  </style>
+</head>
+
+<body class="h-full bg-white text-gray-900">
+  <div class="w-full h-full flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <a href="index.html" class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <span class="text-xl font-bold text-gray-900">MedAssist</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <div class="flex-1 flex">
+
+      <!-- Left -->
+      <div class="w-full lg:w-1/2 flex items-center justify-center px-6 py-12">
+        <div class="w-full max-w-sm">
+          <div class="bg-white rounded-3xl shadow-xl p-10">
+
+            <h1 class="text-3xl font-bold mb-2">Account Activation</h1>
+
+            <form id="signupForm" class="space-y-6">
+
+              <!-- Email -->
+              <div>
+                <label class="block text-sm font-semibold mb-2">Email</label>
+                <input type="email" id="email"
+                  class="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/30 outline-none"
+                  required>
+              </div>
+
+              <!-- Password -->
+              <div>
+                <label class="block text-sm font-semibold mb-2">Password</label>
+                <input type="password" id="password"
+                  class="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/30 outline-none"
+                  required>
+              </div>
+
+              <!-- Confirm Password -->
+              <div>
+                <label class="block text-sm font-semibold mb-2">Confirm Password</label>
+                <input type="password" id="confirm-password"
+                  class="w-full px-4 py-3 rounded-2xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/30 outline-none"
+                  required>
+              </div>
+
+              <button id="signupBtn" type="submit"
+                class="w-full bg-primary text-white font-semibold py-3 rounded-2xl hover:bg-primary-hover transition">
+                Activate Account
+              </button>
+
+            </form>
+
+            <p class="text-center mt-8">
+              <span class="text-gray-600">Already activated?</span>
+              <a href="doctor-login.html" class="text-primary font-semibold">
+                Login here
+              </a>
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="hidden lg:flex lg:w-1/2 gradient-teal items-center justify-center text-white">
+        <div class="text-center max-w-md">
+          <h2 class="text-4xl font-bold mb-4">Activate Your Account</h2>
+          <p>Only approved users can activate access to MedAssist.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const confirmPassword = document.getElementById("confirm-password").value.trim();
+      const signupBtn = document.getElementById("signupBtn");
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!email || !password || !confirmPassword) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        alert("Please enter a valid email address");
+        return;
+      }
+
+      // Strong password validation
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+      if (!passwordRegex.test(password)) {
+        alert("Password must be at least 8 characters and include 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character.");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      signupBtn.disabled = true;
+      signupBtn.innerText = "Activating...";
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/doctor/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: email,
+            password: password,
+            confirm_password: confirmPassword
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          alert("Account activated successfully! Please login.");
+          window.location.href = "doctor-login.html";
+        } else {
+          signupBtn.disabled = false;
+          signupBtn.innerText = "Activate Account";
+          alert(data.detail || "Signup failed");
+        }
+
+      } catch (error) {
+        signupBtn.disabled = false;
+        signupBtn.innerText = "Activate Account";
+        console.error(error);
+        alert("Server error");
+      }
+    });
+  </script>
+
+</body>
+</html>

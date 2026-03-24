@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedAssist - Admin Logs & Audit</title>
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+<script>
+tailwind.config={
+theme:{
+extend:{
+colors:{
+primary:'#4FC5A7',
+'primary-hover':'#319b84',
+surface:'#F5F7FA'
+}
+}
+}
+}
+</script>
+
+<style>
+html,body{
+font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+}
+body{box-sizing:border-box;}
+</style>
+
+</head>
+
+<body class="h-full bg-surface text-gray-900">
+
+<div class="w-full h-full overflow-auto flex">
+
+<!-- Sidebar -->
+<aside class="hidden md:flex md:w-64 bg-white border-r border-gray-100 shadow-xl flex-col">
+
+<div class="p-6 border-b border-gray-100">
+<div class="flex items-center space-x-3">
+
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622"/>
+</svg>
+</div>
+
+<div>
+<div class="text-sm font-bold text-gray-900">MedAssist</div>
+<div class="text-xs text-gray-600">Admin</div>
+</div>
+
+</div>
+</div>
+
+<nav class="flex-1 p-6 space-y-2">
+
+<!-- Dashboard -->
+<a href="admin-dashboard.html"
+class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-gray-700 hover:bg-gray-50 font-semibold transition-all duration-200">
+
+<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+<path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+</svg>
+
+<span>Dashboard</span>
+
+</a>
+
+
+<!-- Doctor Management -->
+<a href="doctor-management.html"
+class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-gray-700 hover:bg-gray-50 font-semibold transition-all duration-200">
+
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M12 4.354a4 4 0 110 5.292M15 12H9m6 0a6 6 0 11-12 0 6 6 0 0112 0z"/>
+</svg>
+
+<span>User Management</span>
+
+</a>
+
+
+
+
+
+<!-- Logs & Audit (ACTIVE PAGE) -->
+<a href="logs-audit.html"
+class="flex items-center space-x-3 px-4 py-3 rounded-2xl bg-primary text-white font-semibold transition-all duration-200">
+
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+
+<span>Logs & Audit</span>
+
+</a>
+
+</nav>
+<div class="p-6 border-t border-gray-100 space-y-3">
+
+<div class="flex items-center space-x-3">
+
+<div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="text-sm font-bold text-primary">AU</span>
+</div>
+
+<div>
+<p class="text-sm font-semibold text-gray-900">Admin</p>
+<p class="text-xs text-gray-600">System Administrator</p>
+</div>
+
+</div>
+
+<button onclick="logout()"
+class="w-full px-4 py-2 border border-gray-200 rounded-2xl hover:bg-gray-50 font-semibold text-sm">
+Logout
+</button>
+
+</div>
+
+</aside>
+
+<!-- Main -->
+<div class="flex-1 overflow-auto">
+
+<div class="p-8 space-y-8 max-w-7xl">
+
+<div>
+<h1 class="text-4xl font-bold mb-2">System Logs & Audit Trail</h1>
+<p class="text-lg text-gray-600">
+Track model decisions, user activity, and compliance events
+</p>
+</div>
+
+<!-- Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+<div class="bg-white rounded-3xl shadow-xl p-6">
+<p class="text-sm text-gray-600">Total Analyses Logged</p>
+<p id="totalLogs" class="text-3xl font-bold">0</p>
+</div>
+
+<div class="bg-white rounded-3xl shadow-xl p-6">
+<p class="text-sm text-gray-600">High Risk Alerts</p>
+<p id="highRiskCount" class="text-3xl font-bold">0</p>
+</div>
+
+<div class="bg-white rounded-3xl shadow-xl p-6">
+<p class="text-sm text-gray-600">Unique Users Active</p>
+<p id="uniqueDoctors" class="text-3xl font-bold">0</p>
+</div>
+
+<div class="bg-white rounded-3xl shadow-xl p-6">
+<p class="text-sm text-gray-600">Unique Patients Analyzed</p>
+<p id="uniquePatients" class="text-3xl font-bold">0</p>
+</div>
+
+</div>
+
+<!-- Table -->
+<div class="bg-white rounded-3xl shadow-xl p-8">
+
+<h2 class="text-2xl font-bold mb-6">Recent Audit Entries</h2>
+
+<input id="searchBox"
+placeholder="Search user, patient, drug..."
+class="w-full px-4 py-3 rounded-2xl border border-gray-200 mb-6">
+
+<div class="overflow-x-auto">
+
+<table class="w-full text-sm">
+
+<thead>
+<tr class="border-b border-gray-100">
+<th class="px-4 py-4 text-left font-semibold">Timestamp</th>
+<th class="px-4 py-4 text-left font-semibold">User</th>
+<th class="px-4 py-4 text-left font-semibold">Department</th>
+<th class="px-4 py-4 text-left font-semibold">Patient</th>
+<th class="px-4 py-4 text-left font-semibold">Drug</th>
+<th class="px-4 py-4 text-left font-semibold">Risk Level</th>
+</tr>
+</thead>
+
+<tbody id="auditTable"></tbody>
+
+</table>
+
+</div>
+
+<div id="pagination" class="flex justify-center gap-2 mt-8"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const API="http://127.0.0.1:8000"
+const token=localStorage.getItem("admin_token")
+
+if(!token){
+window.location.href="admin-login.html"
+}
+
+let allLogs=[]
+const limit=10
+let currentPage=1
+
+function formatTime(ts){
+const d=new Date(ts)
+return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})
+}
+
+function riskBadge(level){
+
+if(level==="Risky"){
+return `<span class="px-3 py-1 bg-red-100 text-red-700 rounded-xl text-xs font-semibold">Risky</span>`
+}
+
+if(level==="Not_Working"){
+return `<span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-xl text-xs font-semibold">Not Working</span>`
+}
+
+return `<span class="px-3 py-1 bg-green-100 text-green-700 rounded-xl text-xs font-semibold">Effective</span>`
+}
+
+function renderTable(data,page=1){
+
+const tbody=document.getElementById("auditTable")
+tbody.innerHTML=""
+
+const start=(page-1)*limit
+const end=start+limit
+const pageData=data.slice(start,end)
+
+pageData.forEach(log=>{
+
+tbody.innerHTML+=`
+<tr class="border-b border-gray-50 hover:bg-gray-50">
+
+<td class="px-4 py-4 text-gray-600">${formatTime(log.timestamp)}</td>
+<td class="px-4 py-4">${log.doctor_name}</td>
+<td class="px-4 py-4">${log.doctor_department}</td>
+<td class="px-4 py-4">${log.patient_name || "-"}</td>
+<td class="px-4 py-4">${log.drug}</td>
+<td class="px-4 py-4">${riskBadge(log.overall_risk_flag)}</td>
+
+
+
+</tr>
+`
+
+})
+
+renderPagination(Math.ceil(data.length/limit),page)
+
+}
+
+function updateMetrics(){
+
+document.getElementById("totalLogs").textContent=allLogs.length
+
+const high=allLogs.filter(l=>l.overall_risk_flag==="Risky").length
+document.getElementById("highRiskCount").textContent=high
+
+const doctors=[...new Set(allLogs.map(l=>l.doctor_name))]
+document.getElementById("uniqueDoctors").textContent=doctors.length
+
+const patients=[...new Set(allLogs.map(l=>l.patient_name))]
+document.getElementById("uniquePatients").textContent=patients.length
+
+}
+
+function renderPagination(totalPages,current){
+
+const container=document.getElementById("pagination")
+container.innerHTML=""
+
+for(let i=1;i<=totalPages;i++){
+
+const btn=document.createElement("button")
+
+btn.textContent=i
+
+btn.className=`px-3 py-2 rounded-xl text-sm ${
+i===current ? "bg-primary text-white" : "border"
+}`
+
+btn.onclick=()=>{
+currentPage=i
+renderTable(allLogs,currentPage)
+}
+
+container.appendChild(btn)
+
+}
+
+}
+
+async function loadLogs(){
+
+const res=await fetch(API+"/admin/audit-logs",{
+headers:{Authorization:"Bearer "+token}
+})
+
+allLogs=await res.json()
+
+renderTable(allLogs,currentPage)
+updateMetrics()
+
+}
+
+document.getElementById("searchBox").addEventListener("input",function(){
+
+const q=this.value.toLowerCase()
+
+const filtered=allLogs.filter(l=>
+(l.doctor_name||"").toLowerCase().includes(q) ||
+(l.patient_name||"").toLowerCase().includes(q) ||
+(l.drug||"").toLowerCase().includes(q)
+)
+
+renderTable(filtered,1)
+
+})
+
+function logout(){
+localStorage.removeItem("admin_token")
+window.location.href="admin-login.html"
+}
+
+loadLogs()
+
+</script>
+
+</body>
+</html>

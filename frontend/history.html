@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedAssist - Analysis History</title>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4FC5A7',
+            'primary-hover': '#319b84',
+            surface: '#F5F7FA'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="h-full bg-surface text-gray-900">
+
+<div class="w-full h-full overflow-auto flex">
+
+<!-- ================= SIDEBAR ================= -->
+
+<div id="sidebar"
+    class="w-64 bg-white shadow-xl border-r border-gray-100 flex flex-col transition-all duration-300">
+
+    <div class="p-6 border-b border-gray-100">
+        <a href="doctor-dashboard.html"
+            class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+            <div class="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+            </div>
+            <span class="text-lg font-bold text-gray-900">MedAssist</span>
+        </a>
+    </div>
+
+    <nav class="flex-1 p-6 space-y-3">
+
+        <a href="doctor-dashboard.html"
+            class="flex items-center px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9m-9 4l4 2m-2-2l-4-2" />
+            </svg>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="new-analysis.html"
+            class="flex items-center px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 4v16m8-8H4" />
+            </svg>
+            <span>New Analysis</span>
+        </a>
+
+        <!-- ACTIVE -->
+        <a href="history.html"
+            class="flex items-center px-4 py-3 rounded-2xl bg-primary text-white transition-colors">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>History</span>
+        </a>
+
+        <a href="profile.html"
+            class="flex items-center px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+    <div class="p-6 border-t border-gray-100 space-y-4">
+        <div class="flex items-center space-x-3">
+            <div id="doctor-initials"
+                class="w-10 h-10 bg-gradient-to-br from-primary to-teal-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <span class="text-white font-bold text-sm">DR</span>
+            </div>
+            <div class="min-w-0">
+                <p id="doctor-name" class="text-sm font-semibold text-gray-900 truncate">Doctor</p>
+                <p id="doctor-specialization" class="text-xs text-gray-600 truncate">Department</p>
+            </div>
+        </div>
+
+        <button id="logout-btn"
+            class="w-full px-4 py-2 border border-gray-200 text-gray-700 rounded-2xl text-sm font-medium hover:bg-gray-50 transition-colors">
+            Logout
+        </button>
+    </div>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="flex-1 overflow-auto p-10">
+
+<h1 class="text-3xl font-bold mb-8">Analysis History</h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+  <div class="bg-white rounded-3xl shadow p-6">
+    <p class="text-sm text-gray-600 mb-2">Total Analyses</p>
+    <p id="total-count" class="text-3xl font-bold">0</p>
+  </div>
+
+  <div class="bg-white rounded-3xl shadow p-6">
+    <p class="text-sm text-gray-600 mb-2">High Risk</p>
+    <p id="high-count" class="text-3xl font-bold text-red-600">0</p>
+  </div>
+
+  <div class="bg-white rounded-3xl shadow p-6">
+    <p class="text-sm text-gray-600 mb-2">Not Effective</p>
+    <p id="moderate-count" class="text-3xl font-bold text-yellow-600">0</p>
+  </div>
+
+  <div class="bg-white rounded-3xl shadow p-6">
+    <p class="text-sm text-gray-600 mb-2">Effective</p>
+    <p id="safe-count" class="text-3xl font-bold text-green-600">0</p>
+  </div>
+</div>
+
+<div class="bg-white rounded-3xl shadow p-8">
+<table class="w-full">
+<thead>
+<tr class="border-b">
+<th class="text-left py-4">Patient Name</th>
+<th class="text-left py-4">Drug</th>
+<th class="text-left py-4">Risk</th>
+<th class="text-left py-4">Date</th>
+<th class="text-left py-4">Action</th>
+</tr>
+</thead>
+<tbody id="history-table-body"></tbody>
+</table>
+
+<div id="pagination" class="flex justify-center gap-2 mt-8"></div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+const API_BASE = "http://127.0.0.1:8000";
+const token = localStorage.getItem("doctor_token");
+const limit = 10;
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+  if (!token) {
+    window.location.href = "doctor-login.html";
+    return;
+  }
+
+  /* LOAD DOCTOR INFO */
+  try {
+    const response = await fetch(`${API_BASE}/doctor/dashboard`, {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+
+    if (response.status === 401) {
+      logout();
+      return;
+    }
+
+    const data = await response.json();
+
+    document.getElementById("doctor-name").textContent = data.doctor.name;
+    document.getElementById("doctor-specialization").textContent = data.doctor.department;
+
+    const initials = data.doctor.name
+      .split(" ")
+      .map(n => n[0])
+      .join("")
+      .toUpperCase();
+
+    document.getElementById("doctor-initials").textContent = initials;
+
+  } catch (err) {
+    console.error(err);
+  }
+
+  fetchHistory();
+
+});
+
+function logout() {
+  localStorage.removeItem("doctor_token");
+  window.location.href = "doctor-login.html";
+}
+
+function formatDate(dateStr) {
+  return new Date(dateStr).toLocaleDateString();
+}
+
+function getRiskBadge(risk) {
+  if (risk === "Risky")
+    return `<span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded-full">HIGH RISK</span>`;
+  if (risk === "Not_Working")
+    return `<span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-xs font-semibold rounded-full">NOT EFFECTIVE</span>`;
+  return `<span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">EFFECTIVE</span>`;
+}
+
+async function fetchHistory(page = 1) {
+
+  const response = await fetch(`${API_BASE}/doctor/history?page=${page}&limit=${limit}`, {
+    headers: { "Authorization": `Bearer ${token}` }
+  });
+
+  if (response.status === 401) {
+    logout();
+    return;
+  }
+
+  const result = await response.json();
+
+  const tableBody = document.getElementById("history-table-body");
+  tableBody.innerHTML = "";
+
+  let high = 0, moderate = 0, safe = 0;
+
+  result.data.forEach(item => {
+
+    if (item.risk_flag === "Risky") high++;
+    else if (item.risk_flag === "Not_Working") moderate++;
+    else safe++;
+
+    tableBody.innerHTML += `
+      <tr class="border-b hover:bg-gray-50">
+        <td class="py-4">${item.patient_name}</td>
+        <td>${item.drug}</td>
+        <td>${getRiskBadge(item.risk_flag)}</td>
+        <td>${formatDate(item.created_at)}</td>
+        <td>
+          <button onclick="viewAnalysis(${item.analysis_id})"
+            class="px-3 py-2 border rounded-xl text-xs hover:bg-gray-50">
+            View
+          </button>
+        </td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("total-count").textContent = result.total_records;
+  document.getElementById("high-count").textContent = high;
+  document.getElementById("moderate-count").textContent = moderate;
+  document.getElementById("safe-count").textContent = safe;
+
+  renderPagination(result.total_pages, page);
+}
+
+function renderPagination(totalPages, current) {
+  const container = document.getElementById("pagination");
+  container.innerHTML = "";
+
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = i;
+    btn.className = `px-3 py-2 rounded-xl text-sm ${
+      i === current ? "bg-primary text-white" : "border"
+    }`;
+
+    btn.onclick = () => fetchHistory(i);
+    container.appendChild(btn);
+  }
+}
+
+function viewAnalysis(id) {
+  window.location.href = `result.html?analysis_id=${id}`;
+}
+
+document.getElementById("logout-btn").addEventListener("click", logout);
+
+</script>
+
+</body>
+</html>

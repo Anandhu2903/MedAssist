@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedAssist - Admin Model Management</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4FC5A7',
+            'primary-hover': '#319b84',
+            surface: '#F5F7FA'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-surface text-gray-900">
+  <div id="app-wrapper" class="w-full h-full overflow-auto flex"><!-- Admin Sidebar -->
+   <div class="w-64 bg-white shadow-xl border-r border-gray-100 flex flex-col fixed h-full left-0 top-0 z-50 hidden lg:flex"><!-- Logo -->
+    <div class="p-6 border-b border-gray-100">
+     <div class="flex items-center space-x-2">
+      <div class="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
+       <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+       </svg>
+      </div><span class="text-lg font-bold text-gray-900">MedAssist Admin</span>
+     </div>
+    </div><!-- Navigation -->
+    <nav class="flex-1 px-4 py-6 space-y-3"><a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9m-9 4l4 2m-4-2l-4-2" />
+      </svg><span class="font-medium">Dashboard</span> </a> <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 12H9m6 0H9m6 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg><span class="font-medium">Doctor Management</span> </a> <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-2xl bg-primary text-white transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+      </svg><span class="font-medium">Model Management</span> </a> <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg><span class="font-medium">Logs &amp; Audit</span> </a>
+    </nav><!-- Admin Profile -->
+    <div class="p-4 border-t border-gray-100 space-y-3">
+     <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-semibold text-sm">
+       AU
+      </div>
+      <div class="flex-1 min-w-0">
+       <p class="text-sm font-semibold text-gray-900 truncate">Admin User</p>
+       <p class="text-xs text-gray-600 truncate">System Admin</p>
+      </div>
+     </div><button class="w-full px-4 py-2 border border-gray-200 text-gray-700 rounded-2xl hover:bg-gray-50 transition-colors text-sm font-medium">Logout</button>
+    </div>
+   </div><!-- Main Content -->
+   <div class="flex-1 lg:ml-64 w-full lg:w-auto"><!-- Page Header -->
+    <div class="bg-white border-b border-gray-100 px-8 py-12">
+     <div class="flex items-center justify-between">
+      <div>
+       <h1 id="page-title" class="text-4xl font-bold text-gray-900">AI Model Management</h1>
+       <p id="page-subtitle" class="text-gray-600 mt-2">Manage pharmacogenomic prediction models</p>
+      </div><button id="upload-btn" class="bg-primary text-white font-semibold px-6 py-3 rounded-2xl hover:bg-teal-600 transition-all duration-200 shadow-lg shadow-primary/25">Upload New Model</button>
+     </div>
+    </div><!-- Page Content -->
+    <div class="p-8 space-y-8"><!-- Active Model Card -->
+     <div class="bg-white rounded-3xl shadow-xl p-8">
+      <h2 id="active-model-title" class="text-2xl font-bold text-gray-900 mb-8">Active Model</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+       <div>
+        <p class="text-sm font-semibold text-gray-600 mb-1">Model Name</p>
+        <p id="model-name" class="text-lg font-bold text-gray-900">PGx RandomForest Classifier</p>
+       </div>
+       <div>
+        <p class="text-sm font-semibold text-gray-600 mb-1">Version</p>
+        <p id="model-version" class="text-lg font-bold text-gray-900">v2.4.1</p>
+       </div>
+       <div>
+        <p class="text-sm font-semibold text-gray-600 mb-1">Status</p>
+        <div class="flex items-center space-x-2">
+         <div class="w-2 h-2 bg-green-500 rounded-full"></div><span class="text-sm font-semibold text-green-700 bg-green-100 px-3 py-1 rounded-full">Active</span>
+        </div>
+       </div>
+       <div>
+        <p class="text-sm font-semibold text-gray-600 mb-1">Accuracy</p>
+        <p id="accuracy-label" class="text-lg font-bold text-gray-900">91.4%</p>
+       </div>
+       <div>
+        <p class="text-sm font-semibold text-gray-600 mb-1">F1 Score</p>
+        <p id="f1-score-label" class="text-lg font-bold text-gray-900">0.88</p>
+       </div>
+       <div>
+        <p class="text-sm font-semibold text-gray-600 mb-1">Last Deployed</p>
+        <p id="last-deployed" class="text-lg font-bold text-gray-900">March 10, 2024</p>
+       </div>
+       <div class="col-span-1 md:col-span-2">
+        <p class="text-sm font-semibold text-gray-600 mb-1">Trained On</p>
+        <p id="trained-on" class="text-lg font-bold text-gray-900">33,210 synthetic PGx records</p>
+       </div>
+      </div><button class="px-6 py-2 border border-gray-200 text-gray-700 rounded-2xl hover:bg-gray-50 transition-colors font-medium text-sm">Rollback to Previous Version</button>
+     </div><!-- Performance Metrics -->
+     <div class="bg-white rounded-3xl shadow-xl p-8">
+      <h2 id="performance-title" class="text-2xl font-bold text-gray-900 mb-8">Performance Metrics</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+       <div class="text-center">
+        <p class="text-sm font-semibold text-gray-600 mb-3">Accuracy</p>
+        <p class="text-3xl font-bold text-gray-900">91.4%</p>
+        <div class="mt-3 h-2 bg-gray-100 rounded-full overflow-hidden">
+         <div class="h-full bg-green-500" style="width: 91.4%"></div>
+        </div>
+       </div>
+       <div class="text-center">
+        <p class="text-sm font-semibold text-gray-600 mb-3">Precision</p>
+        <p class="text-3xl font-bold text-gray-900">0.89</p>
+        <div class="mt-3 h-2 bg-gray-100 rounded-full overflow-hidden">
+         <div class="h-full bg-blue-500" style="width: 89%"></div>
+        </div>
+       </div>
+       <div class="text-center">
+        <p class="text-sm font-semibold text-gray-600 mb-3">Recall</p>
+        <p class="text-3xl font-bold text-gray-900">0.86</p>
+        <div class="mt-3 h-2 bg-gray-100 rounded-full overflow-hidden">
+         <div class="h-full bg-purple-500" style="width: 86%"></div>
+        </div>
+       </div>
+       <div class="text-center">
+        <p class="text-sm font-semibold text-gray-600 mb-3">F1 Score</p>
+        <p class="text-3xl font-bold text-gray-900">0.88</p>
+        <div class="mt-3 h-2 bg-gray-100 rounded-full overflow-hidden">
+         <div class="h-full bg-primary" style="width: 88%"></div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Model Version History -->
+     <div class="bg-white rounded-3xl shadow-xl p-8">
+      <h2 id="version-history-title" class="text-2xl font-bold text-gray-900 mb-8">Model Version History</h2>
+      <div class="overflow-x-auto">
+       <table class="w-full">
+        <thead>
+         <tr class="border-b border-gray-200">
+          <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Version</th>
+          <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Algorithm</th>
+          <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Accuracy</th>
+          <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Deployment Date</th>
+          <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Status</th>
+          <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Actions</th>
+         </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+         <tr>
+          <td class="px-6 py-4 text-sm font-semibold text-gray-900">v2.4.1</td>
+          <td class="px-6 py-4 text-sm text-gray-600">RandomForest</td>
+          <td class="px-6 py-4 text-sm font-bold text-gray-900">91.4%</td>
+          <td class="px-6 py-4 text-sm text-gray-600">Mar 10, 2024</td>
+          <td class="px-6 py-4 text-sm"><span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-green-700">Active</span></td>
+          <td class="px-6 py-4 text-sm space-x-2 flex"><button class="text-primary font-semibold hover:text-teal-700">View Details</button></td>
+         </tr>
+         <tr>
+          <td class="px-6 py-4 text-sm font-semibold text-gray-900">v2.3.0</td>
+          <td class="px-6 py-4 text-sm text-gray-600">RandomForest</td>
+          <td class="px-6 py-4 text-sm font-bold text-gray-900">89.8%</td>
+          <td class="px-6 py-4 text-sm text-gray-600">Feb 15, 2024</td>
+          <td class="px-6 py-4 text-sm"><span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">Archived</span></td>
+          <td class="px-6 py-4 text-sm space-x-2 flex"><button class="text-primary font-semibold hover:text-teal-700">Deploy</button></td>
+         </tr>
+         <tr>
+          <td class="px-6 py-4 text-sm font-semibold text-gray-900">v2.2.0</td>
+          <td class="px-6 py-4 text-sm text-gray-600">XGBoost</td>
+          <td class="px-6 py-4 text-sm font-bold text-gray-900">87.1%</td>
+          <td class="px-6 py-4 text-sm text-gray-600">Jan 05, 2024</td>
+          <td class="px-6 py-4 text-sm"><span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-gray-200 text-gray-700">Archived</span></td>
+          <td class="px-6 py-4 text-sm space-x-2 flex"><button class="text-primary font-semibold hover:text-teal-700">Deploy</button></td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </div><!-- Recent Activities -->
+     <div class="bg-white rounded-3xl shadow-xl p-8">
+      <h2 id="activities-title" class="text-2xl font-bold text-gray-900 mb-8">Recent Model Activities</h2>
+      <div class="space-y-4">
+       <div class="flex items-center justify-between py-4 border-b border-gray-200">
+        <p class="text-sm text-gray-900">Model v2.4.1 deployed</p>
+        <p class="text-xs text-gray-500">Today, 2:45 PM</p>
+       </div>
+       <div class="flex items-center justify-between py-4 border-b border-gray-200">
+        <p class="text-sm text-gray-900">Model v2.3.0 archived</p>
+        <p class="text-xs text-gray-500">Today, 2:30 PM</p>
+       </div>
+       <div class="flex items-center justify-between py-4 border-b border-gray-200">
+        <p class="text-sm text-gray-900">New training dataset uploaded</p>
+        <p class="text-xs text-gray-500">Yesterday, 4:15 PM</p>
+       </div>
+       <div class="flex items-center justify-between py-4">
+        <p class="text-sm text-gray-900">Performance evaluation completed</p>
+        <p class="text-xs text-gray-500">Yesterday, 1:20 PM</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      page_title: 'AI Model Management',
+      page_subtitle: 'Manage pharmacogenomic prediction models',
+      upload_btn: 'Upload New Model',
+      active_model_title: 'Active Model',
+      model_name: 'PGx RandomForest Classifier',
+      model_version: 'v2.4.1',
+      accuracy_label: '91.4%',
+      f1_score_label: '0.88',
+      last_deployed: 'March 10, 2024',
+      trained_on: '33,210 synthetic PGx records',
+      performance_title: 'Performance Metrics',
+      version_history_title: 'Model Version History',
+      activities_title: 'Recent Model Activities',
+      background_color: '#F5F7FA',
+      text_color: '#111827',
+      primary_action_color: '#4FC5A7',
+      font_family: '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      // Update text content
+      document.getElementById('page-title').textContent = config.page_title || defaultConfig.page_title;
+      document.getElementById('page-subtitle').textContent = config.page_subtitle || defaultConfig.page_subtitle;
+      document.getElementById('upload-btn').textContent = config.upload_btn || defaultConfig.upload_btn;
+      document.getElementById('active-model-title').textContent = config.active_model_title || defaultConfig.active_model_title;
+      document.getElementById('model-name').textContent = config.model_name || defaultConfig.model_name;
+      document.getElementById('model-version').textContent = config.model_version || defaultConfig.model_version;
+      document.getElementById('accuracy-label').textContent = config.accuracy_label || defaultConfig.accuracy_label;
+      document.getElementById('f1-score-label').textContent = config.f1_score_label || defaultConfig.f1_score_label;
+      document.getElementById('last-deployed').textContent = config.last_deployed || defaultConfig.last_deployed;
+      document.getElementById('trained-on').textContent = config.trained_on || defaultConfig.trained_on;
+      document.getElementById('performance-title').textContent = config.performance_title || defaultConfig.performance_title;
+      document.getElementById('version-history-title').textContent = config.version_history_title || defaultConfig.version_history_title;
+      document.getElementById('activities-title').textContent = config.activities_title || defaultConfig.activities_title;
+
+      // Apply colors
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+
+      document.body.style.backgroundColor = bgColor;
+      document.body.style.color = textColor;
+
+      // Apply font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontFamily = fontFamily;
+      document.body.style.fontSize = fontSize + 'px';
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => { config.primary_action_color = value; window.elementSdk.setConfig({ primary_action_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['page_title', config.page_title || defaultConfig.page_title],
+        ['page_subtitle', config.page_subtitle || defaultConfig.page_subtitle],
+        ['upload_btn', config.upload_btn || defaultConfig.upload_btn],
+        ['active_model_title', config.active_model_title || defaultConfig.active_model_title],
+        ['model_name', config.model_name || defaultConfig.model_name],
+        ['model_version', config.model_version || defaultConfig.model_version],
+        ['accuracy_label', config.accuracy_label || defaultConfig.accuracy_label],
+        ['f1_score_label', config.f1_score_label || defaultConfig.f1_score_label],
+        ['last_deployed', config.last_deployed || defaultConfig.last_deployed],
+        ['trained_on', config.trained_on || defaultConfig.trained_on],
+        ['performance_title', config.performance_title || defaultConfig.performance_title],
+        ['version_history_title', config.version_history_title || defaultConfig.version_history_title],
+        ['activities_title', config.activities_title || defaultConfig.activities_title]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d48e173a219613f',t:'MTc3MjIwNzg3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

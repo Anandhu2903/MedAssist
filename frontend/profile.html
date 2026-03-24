@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedAssist - Doctor Profile</title>
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="/_sdk/element_sdk.js"></script>
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#4FC5A7',
+'primary-hover': '#319b84',
+surface: '#F5F7FA'
+}
+}
+}
+}
+</script>
+
+<style>
+html, body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+body { box-sizing: border-box; }
+</style>
+
+<script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+
+</head>
+
+<body class="h-full bg-surface text-gray-900">
+
+<div id="app-wrapper" class="w-full h-full overflow-auto flex">
+
+<!-- ================= SIDEBAR ================= -->
+
+<div id="sidebar"
+class="w-64 bg-white shadow-xl border-r border-gray-100 flex flex-col transition-all duration-300">
+
+<div class="p-6 border-b border-gray-100">
+<a href="doctor-dashboard.html"
+class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+
+<div class="w-8 h-8 bg-primary rounded-xl flex items-center justify-center">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+</svg>
+</div>
+
+<span class="text-lg font-bold text-gray-900">MedAssist</span>
+
+</a>
+</div>
+
+<nav class="flex-1 p-6 space-y-3">
+
+<a href="doctor-dashboard.html"
+class="flex items-center px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9m-9 4l4 2m-2-2l-4-2"/>
+</svg>
+
+<span>Dashboard</span>
+
+</a>
+
+<a href="new-analysis.html"
+class="flex items-center px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M12 4v16m8-8H4"/>
+</svg>
+
+<span>New Analysis</span>
+
+</a>
+
+<a href="history.html"
+class="flex items-center px-4 py-3 rounded-2xl text-gray-600 hover:bg-gray-50 transition-colors">
+
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+
+<span>History</span>
+
+</a>
+
+<a href="profile.html"
+class="flex items-center px-4 py-3 rounded-2xl bg-primary text-white transition-colors">
+
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+</svg>
+
+<span>Profile</span>
+
+</a>
+
+</nav>
+
+<div class="p-6 border-t border-gray-100 space-y-4">
+
+<div class="flex items-center space-x-3">
+
+<div id="doctor-initials"
+class="w-10 h-10 bg-gradient-to-br from-primary to-teal-600 rounded-full flex items-center justify-center flex-shrink-0">
+
+<span class="text-white font-bold text-sm">DR</span>
+
+</div>
+
+<div class="min-w-0">
+
+<p id="sidebar-name"
+class="text-sm font-semibold text-gray-900 truncate">Doctor</p>
+
+<p id="sidebar-department"
+class="text-xs text-gray-600 truncate">Department</p>
+
+</div>
+
+</div>
+
+<button id="logout-btn"
+class="w-full px-4 py-2 border border-gray-200 text-gray-700 rounded-2xl text-sm font-medium hover:bg-gray-50 transition-colors">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="flex-1 overflow-auto">
+
+
+
+<div class="p-8 max-w-6xl">
+
+<div class="mb-8">
+<h1 id="page-title" class="text-4xl font-bold text-gray-900 mb-2">My Profile</h1>
+<p id="page-subtitle" class="text-lg text-gray-600">Manage your account information</p>
+</div>
+
+
+<div class="bg-white rounded-3xl shadow-xl p-8 mb-8">
+
+<div class="flex items-start justify-between">
+
+<div class="flex items-start space-x-6">
+
+<div id="profile-initials" class="w-24 h-24 bg-primary text-white rounded-full flex items-center justify-center font-bold text-3xl flex-shrink-0">
+SJ
+</div>
+
+<div>
+
+<h2 id="doctor-name" class="text-3xl font-bold text-gray-900 mb-1">Doctor</h2>
+
+<p id="specialization" class="text-lg text-primary font-semibold mb-4">Department</p>
+
+</div>
+
+</div>
+
+<!--Temp comments
+<div class="flex flex-col space-y-3">
+    <button onclick="openPasswordModal()" class="px-6 py-3 bg-primary text-white font-semibold rounded-2xl hover:bg-teal-600 transition-colors shadow-lg">
+Change Password
+</button>
+
+</div>
+-->
+</div>
+
+</div>
+
+
+<!-- PERSONAL INFO -->
+
+<div class="bg-white rounded-3xl shadow-lg p-8 mb-8">
+
+<h3 id="personal-info-title" class="text-2xl font-bold text-gray-900 mb-6">
+Personal Information
+</h3>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+<div>
+
+<label class="block text-sm font-semibold text-gray-900 mb-2">Email Address</label>
+
+<div id="doctor-email" class="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-gray-50 text-gray-700"></div>
+
+</div>
+
+
+<div>
+
+<label class="block text-sm font-semibold text-gray-900 mb-2">Phone Number</label>
+
+<div id="doctor-phone" class="w-full px-4 py-3 rounded-2xl border border-gray-200 bg-gray-50 text-gray-700"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+<div class="bg-white rounded-3xl shadow-lg p-6">
+<p class="text-gray-600 text-sm font-medium mb-2">Total Analyses</p>
+<p id="total-analyses" class="text-3xl font-bold text-gray-900">0</p>
+<p class="text-xs text-gray-500 mt-2">All time</p>
+</div>
+
+<div class="bg-white rounded-3xl shadow-lg p-6">
+<p class="text-gray-600 text-sm font-medium mb-2">High Risk Cases</p>
+<p id="high-risk-cases" class="text-3xl font-bold text-red-600">0</p>
+<p class="text-xs text-gray-500 mt-2">Identified</p>
+</div>
+
+<div class="bg-white rounded-3xl shadow-lg p-6">
+<p class="text-gray-600 text-sm font-medium mb-2">Account Created</p>
+<p id="account-created" class="text-lg font-bold text-gray-900"></p>
+<p class="text-xs text-gray-500 mt-2">Account start date</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PASSWORD MODAL -->
+<div id="passwordModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+<div class="bg-white rounded-3xl shadow-xl p-8 w-full max-w-md">
+
+<h3 class="text-2xl font-bold mb-6">Change Password</h3>
+
+<div class="space-y-4">
+<input type="password" placeholder="Current Password" class="w-full px-4 py-3 rounded-2xl border border-gray-200">
+<input type="password" placeholder="New Password" class="w-full px-4 py-3 rounded-2xl border border-gray-200">
+<input type="password" placeholder="Confirm New Password" class="w-full px-4 py-3 rounded-2xl border border-gray-200">
+</div>
+
+<div class="flex justify-end gap-3 mt-6">
+<button onclick="closePasswordModal()" class="px-4 py-2 border rounded-xl">Cancel</button>
+<button onclick="openOTPModal()" class="px-4 py-2 bg-primary text-white rounded-xl">Change</button>
+</div>
+
+</div>
+</div>
+
+<!-- OTP MODAL -->
+<div id="otpModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+<div class="bg-white rounded-3xl shadow-xl p-8 w-full max-w-sm">
+<h3 class="text-xl font-bold mb-4">Enter OTP</h3>
+<input placeholder="Enter OTP" class="w-full px-4 py-3 rounded-2xl border border-gray-200 mb-4">
+<button class="w-full bg-primary text-white py-3 rounded-2xl">Verify OTP</button>
+</div>
+</div>
+<!-- PASSWORD MODAL -->
+<div id="passwordModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+
+<div class="bg-white rounded-3xl shadow-xl p-8 w-full max-w-md">
+
+<h3 class="text-2xl font-bold mb-6">Change Password</h3>
+
+<div class="space-y-4">
+
+<input type="password" placeholder="Current Password"
+class="w-full px-4 py-3 rounded-2xl border border-gray-200">
+
+<input type="password" placeholder="New Password"
+class="w-full px-4 py-3 rounded-2xl border border-gray-200">
+
+<input type="password" placeholder="Confirm New Password"
+class="w-full px-4 py-3 rounded-2xl border border-gray-200">
+
+</div>
+
+<div class="flex justify-end gap-3 mt-6">
+
+<button onclick="closePasswordModal()" class="px-4 py-2 border rounded-xl">
+Cancel
+</button>
+
+<button onclick="openOTPModal()" class="px-4 py-2 bg-primary text-white rounded-xl">
+Change
+</button>
+
+</div>
+
+</div>
+
+</div>
+<!-- OTP MODAL -->
+<div id="otpModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+
+<div class="bg-white rounded-3xl shadow-xl p-8 w-full max-w-sm">
+
+<h3 class="text-xl font-bold mb-4">Enter OTP</h3>
+
+<input placeholder="Enter OTP"
+class="w-full px-4 py-3 rounded-2xl border border-gray-200 mb-4">
+
+<button class="w-full bg-primary text-white py-3 rounded-2xl">
+Verify OTP
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const API_BASE = "http://127.0.0.1:8000";
+
+document.addEventListener("DOMContentLoaded", async () => {
+
+const token = localStorage.getItem("doctor_token");
+
+if (!token) {
+window.location.href = "doctor-login.html";
+return;
+}
+
+try {
+
+const response = await fetch(`${API_BASE}/doctor/dashboard`, {
+headers: { "Authorization": `Bearer ${token}` }
+});
+
+if (response.status === 401) {
+localStorage.removeItem("doctor_token");
+window.location.href = "doctor-login.html";
+return;
+}
+
+const data = await response.json();
+
+const name = data.doctor.name;
+const dept = data.doctor.department;
+
+// Doctor info
+document.getElementById("doctor-name").textContent = name;
+document.getElementById("specialization").textContent = dept;
+document.getElementById("sidebar-name").textContent = name;
+document.getElementById("sidebar-department").textContent = dept;
+
+// Email + Phone
+document.getElementById("doctor-email").textContent = data.doctor.email;
+document.getElementById("doctor-phone").textContent = data.doctor.phone;
+
+// Initials
+const initials = name.split(" ").map(n => n[0]).join("").toUpperCase();
+document.getElementById("profile-initials").textContent = initials;
+document.getElementById("doctor-initials").textContent = initials;
+// Stats
+document.getElementById("total-analyses").textContent = data.stats.total_this_month;
+document.getElementById("high-risk-cases").textContent = data.stats.high_risk_total;
+// Account created
+if(data.doctor.created_at){
+const created = new Date(data.doctor.created_at);
+document.getElementById("account-created").textContent = created.toLocaleDateString();
+}
+
+} catch(err){
+console.error("Profile load error:", err);
+}
+
+// Logout handler
+const logoutBtn = document.getElementById("logout-btn");
+if(logoutBtn){
+logoutBtn.addEventListener("click", ()=>{
+localStorage.removeItem("doctor_token");
+window.location.href = "doctor-login.html";
+});
+}
+
+});
+
+function openPasswordModal(){
+document.getElementById("passwordModal").classList.remove("hidden")
+document.getElementById("passwordModal").classList.add("flex")
+}
+
+function closePasswordModal(){
+document.getElementById("passwordModal").classList.add("hidden")
+}
+
+function openOTPModal(){
+closePasswordModal()
+document.getElementById("otpModal").classList.remove("hidden")
+document.getElementById("otpModal").classList.add("flex")
+}
+
+</script>
+
+</body>
+</html> 

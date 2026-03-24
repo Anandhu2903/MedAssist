@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedAssist - Admin Doctor Management</title>
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+<script>
+tailwind.config={
+theme:{
+extend:{
+colors:{
+primary:'#4FC5A7',
+'primary-hover':'#319b84',
+surface:'#F5F7FA'
+}
+}
+}
+}
+</script>
+
+</head>
+
+<body class="h-full bg-surface text-gray-900">
+
+<div class="flex h-full">
+
+<!-- Sidebar -->
+<aside class="hidden md:flex md:w-64 bg-white border-r border-gray-100 shadow-xl flex-col">
+
+<div class="p-6 border-b border-gray-100">
+<div class="flex items-center space-x-3">
+
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+</svg>
+</div>
+
+<div>
+<div class="text-sm font-bold text-gray-900">MedAssist</div>
+<div class="text-xs text-gray-600">Admin</div>
+</div>
+
+</div>
+</div>
+
+
+<nav class="flex-1 p-6 space-y-2">
+
+<!-- Dashboard -->
+<a href="admin-dashboard.html"
+class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-gray-700 hover:bg-gray-50 font-semibold transition-all duration-200">
+
+<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+<path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+</svg>
+
+<span>Dashboard</span>
+
+</a>
+
+
+<!-- Doctor Management -->
+<a href="doctor-management.html"
+class="flex items-center space-x-3 px-4 py-3 rounded-2xl bg-primary text-white font-semibold transition-all duration-200">
+
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M12 4.354a4 4 0 110 5.292M15 12H9m6 0a6 6 0 11-12 0 6 6 0 0112 0z"/>
+</svg>
+
+<span>User Management</span>
+
+</a>
+
+
+
+
+
+<!-- Logs & Audit -->
+<a href="logs-audit.html"
+class="flex items-center space-x-3 px-4 py-3 rounded-2xl text-gray-700 hover:bg-gray-50 font-semibold transition-all duration-200">
+
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+</svg>
+
+<span>Logs & Audit</span>
+
+</a>
+
+</nav>
+
+
+<div class="p-6 border-t border-gray-100 space-y-3">
+
+<div class="flex items-center space-x-3">
+
+<div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="text-sm font-bold text-primary">AU</span>
+</div>
+
+<div class="flex-1 min-w-0">
+<p class="text-sm font-semibold text-gray-900 truncate">Admin</p>
+<p class="text-xs text-gray-600">System Administrator</p>
+</div>
+
+</div>
+
+<button onclick="logout()"
+class="w-full px-4 py-2 border border-gray-200 text-gray-700 rounded-2xl hover:bg-gray-50 font-semibold text-sm">
+
+Logout
+
+</button>
+
+</div>
+
+</aside>
+
+<!-- Main -->
+<div class="flex-1 overflow-auto">
+
+<div class="p-8">
+
+<div class="flex justify-between items-center mb-8">
+
+<div>
+<h1 class="text-3xl font-bold">User Management</h1>
+</div>
+
+<button onclick="openAddModal()"
+class="bg-primary text-white px-6 py-3 rounded-2xl font-semibold hover:bg-primary-hover">
++ Add New User
+</button>
+
+</div>
+<!-- Doctor Statistics -->
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+<!-- Total Doctors -->
+<div class="bg-white rounded-3xl shadow-xl p-6">
+<div class="flex items-center justify-between">
+
+<div>
+<p class="text-gray-600 text-sm mb-1">Total users</p>
+<p id="totalDoctors" class="text-4xl font-bold text-gray-900">0</p>
+</div>
+
+<div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center">
+<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M17 20h5v-2a3 3 0 00-5.856-1.487"/>
+</svg>
+</div>
+
+</div>
+</div>
+
+
+<!-- Active Doctors -->
+<div class="bg-white rounded-3xl shadow-xl p-6">
+<div class="flex items-center justify-between">
+
+<div>
+<p class="text-gray-600 text-sm mb-1">Active users</p>
+<p id="activeDoctors" class="text-4xl font-bold text-gray-900">0</p>
+</div>
+
+<div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center">
+<svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M9 12l2 2 4-4"/>
+</svg>
+</div>
+
+</div>
+</div>
+
+
+<!-- Suspended Doctors -->
+<div class="bg-white rounded-3xl shadow-xl p-6">
+<div class="flex items-center justify-between">
+
+<div>
+<p class="text-gray-600 text-sm mb-1">Suspended Accounts</p>
+<p id="suspendedDoctors" class="text-4xl font-bold text-gray-900">0</p>
+</div>
+
+<div class="w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center">
+<svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M12 8v4m0 4v.01"/>
+</svg>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- Search -->
+<div class="flex gap-4 mb-6">
+
+<input id="searchInput"
+placeholder="Search user..."
+class="flex-1 px-4 py-3 border rounded-2xl">
+
+<select id="filterSelect"
+class="px-4 py-3 border rounded-2xl">
+
+<option value="all">All</option>
+<option value="active">Active</option>
+<option value="blocked">Suspended</option>
+
+</select>
+
+</div>
+
+
+<!-- Table -->
+
+<div class="bg-white rounded-3xl shadow-xl p-6">
+
+<table class="w-full">
+
+<thead>
+<tr class="border-b">
+
+<th class="text-left py-3">Doctor Name</th>
+<th class="text-left py-3">Email</th>
+<th class="text-left py-3">Specialization</th>
+<th class="text-left py-3">Status</th>
+<th class="text-left py-3">Analyses</th>
+<th class="text-left py-3">Actions</th>
+
+</tr>
+</thead>
+
+<tbody id="doctorTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Add Doctor Modal -->
+
+<div id="addModal" class="fixed inset-0 bg-black/40 hidden flex items-center justify-center">
+<div class="bg-white p-8 rounded-3xl w-96">
+
+<h2 class="text-xl font-bold mb-4">Add User</h2>
+
+<input id="addName" placeholder="Name" class="w-full border p-3 rounded-xl mb-3">
+<input id="addEmail" placeholder="Email" class="w-full border p-3 rounded-xl mb-3">
+<input id="addPhone" placeholder="Phone" class="w-full border p-3 rounded-xl mb-3">
+<input id="addDept" placeholder="Specialization" class="w-full border p-3 rounded-xl mb-4">
+
+<div class="flex justify-end gap-3">
+
+<button onclick="closeAddModal()" class="px-4 py-2 border rounded-xl">
+Cancel
+</button>
+
+<button onclick="createDoctor()" class="px-4 py-2 bg-primary text-white rounded-xl">
+Create
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Edit Modal -->
+
+<div id="editModal" class="fixed inset-0 bg-black/40 hidden flex items-center justify-center">
+<div class="bg-white p-8 rounded-3xl w-96">
+
+<h2 class="text-xl font-bold mb-4">Edit user</h2>
+
+<input type="hidden" id="editId">
+
+<input id="editName" class="w-full border p-3 rounded-xl mb-3">
+<input id="editEmail" class="w-full border p-3 rounded-xl mb-3">
+<input id="editDept" class="w-full border p-3 rounded-xl mb-4">
+
+<div class="flex justify-end gap-3">
+
+<button onclick="closeEditModal()" class="px-4 py-2 border rounded-xl">
+Cancel
+</button>
+
+<button onclick="updateDoctor()" class="px-4 py-2 bg-primary text-white rounded-xl">
+Save
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+const API="http://127.0.0.1:8000"
+const token=localStorage.getItem("admin_token")
+
+if(!token){
+window.location.href="admin-login.html"
+}
+
+let allDoctors=[]
+
+function applyFilters(){
+
+const search=document.getElementById("searchInput").value.toLowerCase()
+const filter=document.getElementById("filterSelect").value
+
+let filtered=allDoctors
+
+if(search){
+filtered=filtered.filter(d =>
+d.name.toLowerCase().includes(search) ||
+d.email.toLowerCase().includes(search) ||
+d.department.toLowerCase().includes(search)
+)
+}
+
+if(filter!=="all"){
+filtered=filtered.filter(d => d.status===filter)
+}
+
+renderDoctors(filtered)
+
+}
+async function loadDoctors(){
+
+const res=await fetch(API+"/admin/doctors",{
+headers:{Authorization:"Bearer "+token}
+})
+
+allDoctors=await res.json()
+
+renderDoctors(allDoctors)
+
+/* ===== Update Statistics ===== */
+
+const total=allDoctors.length
+const active=allDoctors.filter(d=>d.status==="active").length
+const suspended=allDoctors.filter(d=>d.status==="blocked").length
+
+document.getElementById("totalDoctors").textContent=total
+document.getElementById("activeDoctors").textContent=active
+document.getElementById("suspendedDoctors").textContent=suspended
+
+}
+
+
+function renderDoctors(doctors){
+
+const tbody=document.getElementById("doctorTable")
+tbody.innerHTML=""
+
+doctors.forEach(d=>{
+
+const status=d.status==="active"
+?`<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">Active</span>`
+:`<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs">Suspended</span>`
+
+const action=d.status==="active"
+?`<button onclick="blockDoctor(${d.id})" class="text-red-600">Suspend</button>`
+:`<button onclick="activateDoctor(${d.id})" class="text-green-600">Activate</button>`
+
+const row=`
+<tr class="border-b">
+
+<td class="py-3">${d.name}</td>
+<td class="py-3">${d.email}</td>
+<td class="py-3">${d.department}</td>
+<td class="py-3">${status}</td>
+<td class="py-3">${d.analyses}</td>
+
+<td class="py-3 flex gap-3">
+
+<button onclick="openEditModal(${d.id},'${d.name}','${d.email}','${d.department}')"
+class="text-primary">
+Edit
+</button>
+
+${action}
+
+</td>
+
+</tr>
+`
+
+tbody.innerHTML+=row
+
+})
+
+}
+
+
+document.getElementById("searchInput").addEventListener("input",applyFilters)
+
+
+
+document.getElementById("filterSelect").addEventListener("change",applyFilters)
+
+
+
+function openAddModal(){
+document.getElementById("addModal").classList.remove("hidden")
+}
+
+function closeAddModal(){
+document.getElementById("addModal").classList.add("hidden")
+}
+
+function openEditModal(id,name,email,dept){
+
+document.getElementById("editId").value=id
+document.getElementById("editName").value=name
+document.getElementById("editEmail").value=email
+document.getElementById("editDept").value=dept
+
+document.getElementById("editModal").classList.remove("hidden")
+
+}
+
+function closeEditModal(){
+document.getElementById("editModal").classList.add("hidden")
+}
+
+
+
+async function createDoctor(){
+
+const name=document.getElementById("addName").value
+const email=document.getElementById("addEmail").value
+const phone=document.getElementById("addPhone").value
+const dept=document.getElementById("addDept").value
+
+await fetch(`${API}/admin/add-doctor?name=${name}&email=${email}&phone=${phone}&department=${dept}`,{
+method:"POST",
+headers:{Authorization:"Bearer "+token}
+})
+
+closeAddModal()
+loadDoctors()
+
+}
+
+
+
+async function updateDoctor(){
+
+const id=document.getElementById("editId").value
+const name=document.getElementById("editName").value
+const email=document.getElementById("editEmail").value
+const dept=document.getElementById("editDept").value
+
+await fetch(`${API}/admin/update-doctor/${id}?name=${name}&email=${email}&department=${dept}`,{
+method:"PUT",
+headers:{Authorization:"Bearer "+token}
+})
+
+closeEditModal()
+loadDoctors()
+
+}
+
+
+
+async function blockDoctor(id){
+
+await fetch(`${API}/admin/block-doctor/${id}`,{
+method:"PUT",
+headers:{Authorization:"Bearer "+token}
+})
+
+loadDoctors()
+
+}
+
+
+
+async function activateDoctor(id){
+
+await fetch(`${API}/admin/unblock-doctor/${id}`,{
+method:"PUT",
+headers:{Authorization:"Bearer "+token}
+})
+
+loadDoctors()
+
+}
+
+
+
+function logout(){
+localStorage.removeItem("admin_token")
+window.location.href="admin-login.html"
+}
+window.addEventListener("click",function(e){
+
+const addModal=document.getElementById("addModal")
+const editModal=document.getElementById("editModal")
+
+if(e.target===addModal){
+closeAddModal()
+}
+
+if(e.target===editModal){
+closeEditModal()
+}
+
+})
+document.addEventListener("keydown",function(e){
+
+if(e.key==="Escape"){
+
+const addModal=document.getElementById("addModal")
+const editModal=document.getElementById("editModal")
+
+if(!addModal.classList.contains("hidden")){
+closeAddModal()
+}
+
+if(!editModal.classList.contains("hidden")){
+closeEditModal()
+}
+
+}
+
+})
+loadDoctors()
+
+</script>
+</body>
+</html>
